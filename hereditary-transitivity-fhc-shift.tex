@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lowd}{\underline{d}}
+\newcommand{\upd}{\overline{d}}
+\newcommand{\hits}{\mathcal N}
+\newcommand{\Dl}{\underline{\mathcal D}}
+
+\title{Hereditary lower-density transitivity without hereditary frequent hypercyclicity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a weighted backward shift on $c_0$ that is frequently hypercyclic and hereditarily transitive with
+respect to the family of sets of positive lower density, but is not hereditarily frequently hypercyclic, even in the
+weak sense. This answers Question~9.8 of Bayart, Grivaux, Matheron and Menet. The shift is obtained from one of their
+frequently hypercyclic shifts by raising the products of its weights along long plateaus whose positions are governed
+by a self-similar word.
+\end{abstract}
+
+\section{Introduction}
+
+Throughout, operators are bounded linear operators on separable infinite-dimensional complex Banach spaces. For
+$E\subset\N=\{1,2,\dots\}$ the lower and upper densities $\lowd(E)$ and $\upd(E)$ are the liminf and limsup of
+$|E\cap[1,N]|/N$ as $N\to\infty$, and $\Dl$ is the family of sets of positive lower density. For an operator $T$, a
+vector $x$ and open sets $U,V$ we write
+\[
+\hits_T(x,V)=\{n\in\N:T^nx\in V\},\qquad \hits_T(U,V)=\{n\in\N:T^n(U)\cap V\ne\varnothing\}.
+\]
+The operator $T$ is \emph{frequently hypercyclic} if some $x$ has $\hits_T(x,V)\in\Dl$ for every nonempty open $V$.
+Bayart, Grivaux, Matheron and Menet \cite[Definition~1.2]{BGMM} call $T$ \emph{hereditarily frequently hypercyclic}
+if for every sequence $(V_i)$ of nonempty open sets and every sequence $(A_i)$ in $\Dl$ there is a vector $x$ with
+$\hits_T(x,V_i)\cap A_i\in\Dl$ for all $i$, and \emph{hereditarily $\Dl$-transitive} if $\hits_T(U,V)\cap A\in\Dl$
+for all nonempty open $U,V$ and all $A\in\Dl$ \cite[Section~9.2]{BGMM}, following B\`es, Menet, Peris and Puig
+\cite{BMPP}. Every hereditarily frequently hypercyclic
+operator is hereditarily $\Dl$-transitive \cite[Remark~9.6]{BGMM}. The converse fails for a trivial reason, since a
+topologically mixing operator is hereditarily $\Dl$-transitive and need not be frequently hypercyclic, and this led
+them to ask \cite[Question~9.8]{BGMM}: are there operators which are hereditarily $\Dl$-transitive and frequently
+hypercyclic, but not hereditarily frequently hypercyclic?
+
+Weighted shifts on $\ell_p$ cannot give such an example: a weighted backward shift on $\ell_p(\Z_+)$,
+$1\le p<\infty$, is frequently hypercyclic if and only if it is hereditarily frequently hypercyclic
+\cite[Corollary~2.3]{BGMM}. On $\ell_p(\Z_+)$ frequently hypercyclic operators that are not hereditarily frequently hypercyclic do exist: Bayart,
+Grivaux, Matheron and Menet obtain them among operators of $C$-type \cite[Theorem~5.2]{BGMM}. On $c_0(\Z_+)$ the two
+notions already separate for weighted shifts. Bayart, Grivaux, Matheron and Menet construct
+frequently hypercyclic shifts $B_w$ on $c_0(\Z_+)$ \cite[Theorem~4.2]{BGMM} and show that for one of them the set
+\[
+C_M=\{n\in\N:\ w_1\cdots w_n>M\}
+\]
+has upper density less than one for some $M$ \cite[Proposition~9.9]{BGMM}. A vector $x$ can visit the ball of radius $1/2$
+about $e_0$ at time $n$ only if $w_1\cdots w_n\,|x_n|>1/2$, so along the set $\N\setminus C_M$, of positive lower density, every vector visits that ball only finitely
+often. So $B_w$ is not hereditarily frequently hypercyclic. It is not hereditarily $\Dl$-transitive either: every
+hereditarily $\Dl$-transitive operator is $\overline{\mathcal D}_1$-transitive, where $\overline{\mathcal D}_1$ is the
+family of sets of upper density one \cite[Section~9.2]{BGMM}, and the estimate on $C_M$ is exactly what shows that
+$B_w$ is not $\overline{\mathcal D}_1$-transitive \cite[Proposition~9.9]{BGMM}. We prove that the two properties can
+be separated. The idea is to keep the set $\N\setminus C_M$ on which single vectors fail, and to restore transitivity
+by raising the products elsewhere.
+
+\begin{theorem}\label{thm:main}
+There is a weighted backward shift $T$ on $c_0(\Z_+)$ with the following properties.
+\begin{enumerate}
+\item $T$ is frequently hypercyclic.
+\item $T$ is hereditarily $\Dl$-transitive: $\lowd(\hits_T(U,V)\cap A)>0$ for all nonempty open sets $U,V$ and all
+$A\subset\N$ with $\lowd(A)>0$.
+\item There are a nonempty open set $V_0$ and a set $A_0\subset\N$ with $\lowd(A_0)>0$ such that
+$\lowd(\hits_T(x,V_0)\cap A_0)=0$ for every $x\in c_0(\Z_+)$.
+\end{enumerate}
+In particular $T$ is not hereditarily frequently hypercyclic.
+\end{theorem}
+
+Property (3) is stronger than the failure of hereditary frequent hypercyclicity: no single vector works for the one
+set $A_0$ and the one open set $V_0$. So $T$ is not hereditarily frequently hypercyclic in the weak sense of
+\cite[Section~9]{BGMM} either, where for each $A\in\Dl$ one asks for a vector $x$ with $\hits_T(x,V)\cap A\in\Dl$ for
+all nonempty open $V$; the operators of \cite[Theorem~5.2]{BGMM} fail this weak form as well.
+
+The shift $T$ has products $Q_n=\max(P_n,2^{h_n})$, where $P_n=w_1\cdots w_n$ are the products of the shift of
+\cite[Proposition~9.9]{BGMM} and $h_n$ is a height function with $|h_{n+1}-h_n|\le1$. Frequent hypercyclicity passes
+from $B_w$ to $T$ through a diagonal map with dense range. For transitivity, a time $n$ belongs to $\hits_T(U,V)$ as
+soon as the products $Q_{n+j}$ are large for the few indices $j$ in the support of a vector of $V$, and the heights
+are chosen so that for every $p$ there are dyadic scales $2^J$, with $J$ running through a set with bounded gaps,
+for which
+\[
+h_n\ge p\qquad\text{for all } n\in[2^{J-p}+p,\ 2^J-1-p].
+\]
+This interval contains all but a fraction $2^{-p}$ of $[1,2^J]$, so it meets every set of lower density larger than
+$2^{-p+1}$ in a positive proportion. For property~(3) the heights must also stay below $p$ on long stretches: there
+are arbitrarily large $s$ with $h_n<p$ on $[2^s,2^{s+L}-1]$, where $L=L(p)\to\infty$. On such a stretch the products
+$Q_n$ are bounded on $A_0=\N\setminus C_M$, and the visits to $V_0$ along $A_0$ up to time $2^{s+L}$ all occur before
+$2^s$. Both requirements are met by reading the heights off a self-similar word, $W_r=W_{r-1}\,r^r\,W_{r-1}$, along the
+dyadic scales (Lemma~\ref{lem:heights}).
+
+\section{Weighted shifts and their products}
+
+Let $c_0=c_0(\Z_+)$ with the supremum norm and unit vectors $(e_j)_{j\ge0}$. For a positive sequence $R=(R_n)_{n\ge0}$
+with $R_0=1$ and $\sup_nR_{n+1}/R_n<\infty$, let $B_R$ be the weighted backward shift with weights $R_{n+1}/R_n$, that
+is $B_Re_0=0$ and $B_Re_{n+1}=(R_{n+1}/R_n)\,e_n$. In the notation $B_w e_n=w_ne_{n-1}$ this is the shift with
+$w_n=R_n/R_{n-1}$, so $R_n=w_1\cdots w_n$. By induction,
+\begin{equation}\label{eq:coordinates}
+(B_R^nx)_j=\frac{R_{n+j}}{R_j}\,x_{n+j}\qquad(n,j\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:transfer}
+Let $P,Q$ be as above with $P_n\le Q_n$ for all $n$. If $B_P$ is frequently hypercyclic on $c_0$, so is $B_Q$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be the diagonal operator $(Dx)_j=(P_j/Q_j)x_j$, of norm at most $1$. Its range contains every finitely
+supported vector, so it is dense. By \eqref{eq:coordinates}, $(B_QDx)_j=(P_{j+1}/Q_j)x_{j+1}=(DB_Px)_j$, so
+$B_QD=DB_P$. If $x$ is a frequently hypercyclic vector for $B_P$ and $V$ is nonempty and open, then $D^{-1}(V)$ is
+nonempty and open, and $\hits_{B_Q}(Dx,V)=\hits_{B_P}(x,D^{-1}(V))$ has positive lower density.
+\end{proof}
+
+\section{The heights}
+
+\begin{lemma}\label{lem:heights}
+There is a sequence $(h_n)_{n\ge0}$ of nonnegative integers with $h_0=0$ and $|h_{n+1}-h_n|\le1$ for all $n$, and for
+each integer $p\ge1$ integers $C_p\ge1$ and $L_{p-1}\ge1$ with $L_{p-1}\to\infty$ as $p\to\infty$, such that:
+\begin{enumerate}
+\item for every sufficiently large integer $K$ there is $J\in[K-C_p,K]$ with $h_n\ge p$ for all
+$n\in[2^{J-p}+p,\ 2^J-1-p]$;
+\item there are arbitrarily large integers $s$ with $h_n<p$ for all $n\in[2^s,\ 2^{s+L_{p-1}}-1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Define finite words over the alphabet $\Z_+$ by $W_0=0$ and
+\[
+W_r=W_{r-1}\,r^r\,W_{r-1}\qquad(r\ge1),
+\]
+where $r^r$ is the word consisting of $r$ copies of the letter $r$. Let $L_r$ be the length of $W_r$, so $L_0=1$ and
+$L_r=2L_{r-1}+r$; in particular $L_r\to\infty$. Since $W_{r-1}$ is a prefix of $W_r$, the words converge to an
+infinite word $a_0a_1a_2\cdots$.
+
+Fix $p\ge1$. By induction on $r\ge p$, the word $W_r$ is a concatenation of copies of $W_{p-1}$ and of blocks $q^q$
+with $q\ge p$, which alternate, beginning and ending with a copy of $W_{p-1}$: for $r=p$ this is the definition, and
+the step from $r$ to $r+1$ puts the block $(r+1)^{r+1}$ between two copies of $W_r$, each beginning and ending with
+$W_{p-1}$. These decompositions are compatible, so the infinite word is $W_{p-1}$ followed by alternating blocks
+$q^q$ ($q\ge p$) and copies of $W_{p-1}$. Every letter of $W_{p-1}$ is less than $p$, and every block $q^q$ with
+$q\ge p$ has length at least $p$.
+
+Call an index $J$ eligible if $a_k\ge p$ for $J-p\le k<J$. If a block $q^q$ occupies the positions $b,\dots,b+q-1$,
+the indices $J=b+p,\dots,b+q$ are eligible, and the next block begins at $b+q+L_{p-1}$. Hence consecutive eligible
+indices differ by at most $C_p=L_{p-1}+p$, and every interval $[K-C_p,K]$ with $K$ beyond the first eligible index
+contains an eligible $J$. Moreover $W_{p-1}$ occurs in the infinite word starting at arbitrarily large positions $s$,
+and then $a_k<p$ for $s\le k<s+L_{p-1}$.
+
+Put $H_0=0$ and $H_n=a_k$ for $2^k\le n<2^{k+1}$, and define
+\[
+h_n=\min_{m\ge0}\bigl(H_m+|n-m|\bigr)\qquad(n\ge0).
+\]
+Then $0\le h_n\le H_n$, $h_0=0$, and $|h_{n+1}-h_n|\le1$. If $J$ is eligible, then $H_m\ge p$ for
+$2^{J-p}\le m\le2^J-1$; for $n\in[2^{J-p}+p,2^J-1-p]$ every $m$ outside $[2^{J-p},2^J-1]$ satisfies $|n-m|\ge p$, so
+$h_n\ge p$. This gives (1). If $W_{p-1}$ starts at position $s$, then $H_n<p$, hence $h_n<p$, for
+$2^s\le n\le2^{s+L_{p-1}}-1$, which gives (2).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $B_w$ be the shift on $c_0$ from \cite[Proposition~9.9]{BGMM}, one of the shifts of \cite[Theorem~4.2]{BGMM}.
+It is frequently hypercyclic, its weights lie in $[1/2,2]$, and for some $M_0>0$ the set $C_{M_0}=\{n:\,P_n>M_0\}$,
+where $P_n=w_1\cdots w_n$ and $P_0=1$, satisfies $\upd(C_{M_0})<1$ (in \cite{BGMM}, $M_0=2^p$ with $p$ large).
+Hence
+\[
+A_0=\N\setminus C_{M_0}=\{n\in\N:\ P_n\le M_0\}
+\]
+has $\lowd(A_0)=1-\upd(C_{M_0})>0$. With $(h_n)$ from Lemma~\ref{lem:heights}, put
+\[
+Q_n=\max\bigl(P_n,2^{h_n}\bigr)\qquad(n\ge0),\qquad T=B_Q .
+\]
+Then $Q_0=1$, and $Q_{n+1}\le\max(2P_n,2\cdot2^{h_n})=2Q_n$, so $T$ is a bounded weighted backward shift on $c_0$
+with positive weights.
+
+\emph{(1) Frequent hypercyclicity.} Since $P_n\le Q_n$, this is Lemma~\ref{lem:transfer}.
+
+\emph{(2) Hereditary $\Dl$-transitivity.} Let $U,V$ be nonempty open sets and $\lowd(A)>0$. Choose $u\in U$ and $v\in V$
+supported in $[0,d]$ for some $d\ge0$, and $\eta>0$ with the ball of radius $\eta$ about $u$ contained in $U$. Fix
+$\delta$ with $0<\delta<\lowd(A)$ and an integer $p\ge1$ with
+\[
+2^{-p}\max_{0\le j\le d}Q_j|v_j|<\eta\qquad\text{and}\qquad 2^{-p}<\delta/4 .
+\]
+If $n>d$ and $h_{n+j}\ge p$ for $0\le j\le d$, let $y$ be the vector with $y_{n+j}=Q_jv_j/Q_{n+j}$ for $0\le j\le d$
+and all other coordinates zero. Then $\|y\|_\infty\le2^{-p}\max_jQ_j|v_j|<\eta$, so $u+y\in U$, and by
+\eqref{eq:coordinates} $T^nu=0$ and $T^ny=v$. Hence $n\in\hits_T(U,V)$.
+
+Let $N$ be large, $K=\lfloor\log_2N\rfloor$, let $J\in[K-C_p,K]$ be given by Lemma~\ref{lem:heights}(1), and put
+$M=2^J$. Then $2^{-C_p-1}N<M\le N$. Every $n$ in
+\[
+I=[2^{J-p}+p,\ M-1-p-d]
+\]
+satisfies $h_{n+j}\ge p$ for $0\le j\le d$, and $n>d$ once $N$ is large, so $I\subset\hits_T(U,V)$. The set
+$[1,M]\setminus I$ has $2^{J-p}+2p+d$ elements. For $N$ large, $|A\cap[1,M]|\ge\delta M$, and therefore
+\[
+|A\cap\hits_T(U,V)\cap[1,N]|\ \ge\ \delta M-2^{-p}M-2p-d\ \ge\ \tfrac{\delta}{2}M\ >\ \delta\,2^{-C_p-2}N .
+\]
+So $\lowd(\hits_T(U,V)\cap A)\ge\delta\,2^{-C_p-2}>0$.
+
+\emph{(3) Failure along $A_0$.} Let $V_0$ be the open ball of radius $1/2$ about $e_0$, and let $x\in c_0$. If
+$T^nx\in V_0$, then $|(T^nx)_0|>1/2$, that is $Q_n|x_n|>1/2$ by \eqref{eq:coordinates}. Fix $p\ge1$ and put
+$B_p=\max(M_0,2^p)$. Since $x_n\to0$, only finitely many $n$ satisfy $|x_n|\ge1/(2B_p)$; let $n_p$ exceed all of
+them. If $n\in A_0$ and $h_n<p$, then $Q_n\le B_p$, so $n\ge n_p$ and $T^nx\in V_0$ are incompatible. Take $s$ from
+Lemma~\ref{lem:heights}(2) with $2^s>n_p$ and put $N_s=2^{s+L_{p-1}}-1$. No $n\in A_0\cap[2^s,N_s]$ lies in
+$\hits_T(x,V_0)$, so
+\[
+\frac{|\hits_T(x,V_0)\cap A_0\cap[1,N_s]|}{N_s}\ \le\ \frac{2^s}{2^{s+L_{p-1}}-1}.
+\]
+Since $s$ can be taken arbitrarily large, $\lowd(\hits_T(x,V_0)\cap A_0)\le2^{-L_{p-1}}$. This holds for every $p$,
+and $L_{p-1}\to\infty$, so the lower density is zero.
+
+Finally, with $V_i=V_0$ and $A_i=A_0$ for all $i$, property (3) shows that $T$ is not hereditarily frequently
+hypercyclic. \qed
+
+\begin{remark}
+The shift $T$ is not topologically mixing. A unilateral weighted backward shift on $c_0$ is topologically mixing if
+and only if the products of its weights tend to infinity \cite{CS}. Choose $p$ with $2^{-L_{p-1}}<\lowd(A_0)$. For
+large $s$ as in Lemma~\ref{lem:heights}(2), the interval $[2^s,2^{s+L_{p-1}}-1]$ then meets $A_0$, since otherwise
+$|A_0\cap[1,2^{s+L_{p-1}}]|\le2^s+1$. On that intersection $Q_n\le\max(M_0,2^p)$, so $(Q_n)$ does not tend to
+infinity.
+\end{remark}
+
+\begin{remark}
+As for $B_w$, the direct sum $T\oplus T$ is frequently hypercyclic: $B_w\oplus B_w$ is frequently hypercyclic
+\cite[Remark~4.7]{BGMM}, which relies on a theorem of Grosse-Erdmann \cite{GE}, and the argument of
+Lemma~\ref{lem:transfer} applied to $D\oplus D$ carries this to $T\oplus T$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The mixing version.} Is there a frequently hypercyclic, topologically mixing operator that is not
+hereditarily frequently hypercyclic \cite[Question~9.7]{BGMM}? The construction above cannot give one: property~(3) comes
+from products that stay bounded along $A_0$ on long stretches, and a mixing weighted shift on $c_0$ has products tending
+to infinity. For a mixing shift the visits to a ball around $e_0$ along $A_0$ are no longer excluded by the size of
+the products alone, and one needs a finer obstruction involving the coordinates of the vector.
+
+\item \emph{Other spaces.} Are the operators of $C$-type of \cite[Theorem~5.2]{BGMM}, which are frequently
+hypercyclic on $\ell_p(\Z_+)$ but not frequently hypercyclic along some set of positive lower density, hereditarily
+$\Dl$-transitive? A positive answer would give an example on $\ell_p$, where weighted backward shifts are excluded by
+\cite[Corollary~2.3]{BGMM}. Both parts~(2) and~(3) of the proof above are read off the coordinate formula
+\eqref{eq:coordinates} of a weighted shift, and neither applies to operators of $C$-type.
+
+\item \emph{Weighted shifts on $c_0$.} Which weight sequences $w$ make $B_w$ hereditarily frequently hypercyclic on
+$c_0(\Z_+)$? Frequent hypercyclicity of such shifts has a description in terms of the products $P_n=w_1\cdots w_n$ when
+the weights are bounded below (see \cite[Lemma~4.5]{BGMM} and the references given there). The argument for
+property~(3) gives a necessary condition: every $A\in\Dl$ contains some $B\in\Dl$ along which $P_n\to\infty$. Indeed, if
+$\hits(x,V_0)\cap A\in\Dl$, then $P_n|x_n|>1/2$ on this set and $x_n\to0$. The shift $T$ fails this condition at
+$A_0$: a subset $B\subset A_0$ along which $Q_n\to\infty$ has $h_n\to\infty$ along $B$, so for each $p$ it meets the
+stretches $[2^s,2^{s+L_{p-1}}-1]$ in a bounded set and $\lowd(B)\le2^{-L_{p-1}}$. Is the condition, together with
+frequent hypercyclicity, sufficient for hereditary frequent hypercyclicity of $B_w$? The proof above only uses it to
+rule vectors out; it does not build a vector that visits prescribed open sets along prescribed sets of times.
+
+\item \emph{Upper density.} Let $\overline{\mathcal D}$ be the family of sets of positive upper density, so that
+$\overline{\mathcal D}$-hypercyclicity is $\mathcal U$-frequent hypercyclicity. Is there a $\mathcal U$-frequently
+hypercyclic operator that is hereditarily $\overline{\mathcal D}$-transitive but not hereditarily $\mathcal
+U$-frequently hypercyclic? Both halves of the proof change. A set of positive upper density can be concentrated on
+the stretches $[2^s,2^{s+L_{p-1}}-1]$, where part~(2) provides no times, and part~(3) bounds a density only along the
+cutoffs $N_s$, which controls the lower density and not the upper one.
+
+\item \emph{Quantitative transitivity.} In part~(2) the lower density of $\hits_T(U,V)\cap A$ is at least
+$\delta\,2^{-C_p-2}$, where $p$ grows as $\lowd(A)$ decreases and $C_p=L_{p-1}+p=3\cdot2^{p-1}-1$, so the bound is doubly
+exponentially small in $p$. Is there a frequently hypercyclic operator that is not hereditarily frequently hypercyclic and satisfies
+$\lowd(\hits_T(U,V)\cap A)\ge c(U,V)\,\lowd(A)$ for all $A\in\Dl$, with $c(U,V)>0$ independent of $A$? In the
+construction above the loss comes from the gaps between the good scales $J$, and these gaps must contain the low
+stretches of length $L_{p-1}$ on which part~(3) rests.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{check\_construction.py} (Python~3, exact rational arithmetic, standard library only) checks finite
+instances of Lemma~\ref{lem:heights} (the word recursion, the gaps between eligible indices, the smoothing of the
+heights and the interval counts) and of the identities used in the proof (the bound $Q_{n+1}\le2Q_n$, the intertwining
+$B_QD=DB_P$ and the correction vector $y$) on randomly generated products. Its output is \texttt{CHECK.log}. Both are
+distributed with the source files at \url{https://github.com/yspennstate/hereditary-transitivity-fhc-shift}. The work
+used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BGMM}
+F.~Bayart, S.~Grivaux, \'E.~Matheron and Q.~Menet, Hereditarily frequently hypercyclic operators and disjoint frequent
+hypercyclicity, Ergodic Theory Dynam. Systems 45 (2025), 3021--3072, doi:10.1017/etds.2025.13; arXiv:2409.07103.
+Statement numbers refer to the arXiv version.
+
+\bibitem{BMPP}
+J.~B\`es, Q.~Menet, A.~Peris and Y.~Puig, Strong transitivity properties for operators, J. Differential Equations 266
+(2019), 1313--1337, doi:10.1016/j.jde.2018.07.076.
+
+\bibitem{CS}
+G.~Costakis and M.~Sambarino, Topologically mixing hypercyclic operators, Proc. Amer. Math. Soc. 132 (2004),
+385--389, doi:10.1090/S0002-9939-03-07016-3.
+
+\bibitem{GE}
+K.-G.~Grosse-Erdmann, Frequently hypercyclic bilateral shifts, Glasg. Math. J. 61 (2019), 271--286,
+doi:10.1017/S0017089518000204.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project and its list of problems, from which Question~9.8 of \cite{BGMM} was taken. An OpenAI Codex session (model
+gpt-6.2-sol) found the construction, proved Lemma~\ref{lem:heights} and Theorem~\ref{thm:main}, and wrote the script
+\texttt{check\_construction.py}. Claude Opus 5.5 (Anthropic) checked the proof line by line. It also checked the
+definitions and the statements cited from \cite{BGMM} against the source, including the bound on the weights. It
+stated Lemma~\ref{lem:transfer} separately, added the remark on mixing and the observation that property~(3) excludes
+the weak form, and wrote the present text and the open problems. A second Claude Opus 5.5 session read the text
+independently. No proof assistant was used.
+The question, the frequently hypercyclic shift $B_w$ and the estimate on $C_{M_0}$ are due to Bayart, Grivaux,
+Matheron and Menet \cite{BGMM}, the notion of hereditary transitivity follows B\`es, Menet, Peris and Puig
+\cite{BMPP}, the mixing criterion is due to Costakis and Sambarino \cite{CS}, and the frequent hypercyclicity of $B_w\oplus B_w$ rests on a theorem of
+Grosse-Erdmann \cite{GE}; the new parts are the heights of Lemma~\ref{lem:heights} and
+Theorem~\ref{thm:main}. The human author directed the project and stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\end{document}

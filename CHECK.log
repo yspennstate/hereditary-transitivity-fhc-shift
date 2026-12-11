@@ -1,0 +1,5 @@
+seed=45002; max_time=65536; word_depth=8; period_limit=12
+word_lengths=[1, 3, 8, 19, 42, 89, 184, 375, 758]; eligible_ends=968
+exact_smoothing_positions=176; trimmed_intervals=42; adjacent_steps=65568
+periodic_gap_inequalities=836; exact_operator_cases=200
+PASS
