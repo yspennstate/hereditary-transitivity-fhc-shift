@@ -225,11 +225,12 @@ Finally, with $V_i=V_0$ and $A_i=A_0$ for all $i$, property (3) shows that $T$ i
 hypercyclic. \qed
 
 \begin{remark}
-The shift $T$ is not topologically mixing. A unilateral weighted backward shift on $c_0$ is topologically mixing if
-and only if the products of its weights tend to infinity \cite{CS}. Choose $p$ with $2^{-L_{p-1}}<\lowd(A_0)$. For
-large $s$ as in Lemma~\ref{lem:heights}(2), the interval $[2^s,2^{s+L_{p-1}}-1]$ then meets $A_0$, since otherwise
-$|A_0\cap[1,2^{s+L_{p-1}}]|\le2^s+1$. On that intersection $Q_n\le\max(M_0,2^p)$, so $(Q_n)$ does not tend to
-infinity.
+The shift $T$ is not topologically mixing. If it were, then for $0<\varepsilon<1/2$ the set $\hits_T(U,V)$ with $U$
+the ball of radius $\varepsilon$ about $0$ and $V=V_0$ would contain all large $n$. For such $n$ there is $x$ with
+$\|x\|_\infty<\varepsilon$ and $T^nx\in V_0$, so $Q_n\varepsilon>Q_n|x_n|>1/2$ by \eqref{eq:coordinates}; hence
+$Q_n\to\infty$. Choose $p$ with $2^{-L_{p-1}}<\lowd(A_0)$. For large $s$ as in Lemma~\ref{lem:heights}(2), the
+interval $[2^s,2^{s+L_{p-1}}-1]$ meets $A_0$, since otherwise $|A_0\cap[1,2^{s+L_{p-1}}]|\le2^s+1$. On that
+intersection $Q_n\le\max(M_0,2^p)$, so $(Q_n)$ does not tend to infinity.
 \end{remark}
 
 \begin{remark}
@@ -310,10 +311,6 @@ Statement numbers refer to the arXiv version.
 J.~B\`es, Q.~Menet, A.~Peris and Y.~Puig, Strong transitivity properties for operators, J. Differential Equations 266
 (2019), 1313--1337, doi:10.1016/j.jde.2018.07.076.
 
-\bibitem{CS}
-G.~Costakis and M.~Sambarino, Topologically mixing hypercyclic operators, Proc. Amer. Math. Soc. 132 (2004),
-385--389, doi:10.1090/S0002-9939-03-07016-3.
-
 \bibitem{GE}
 K.-G.~Grosse-Erdmann, Frequently hypercyclic bilateral shifts, Glasg. Math. J. 61 (2019), 271--286,
 doi:10.1017/S0017089518000204.
@@ -339,16 +336,16 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project and its list of problems, from which Question~9.8 of \cite{BGMM} was taken. An OpenAI Codex session (model
-gpt-6.2-sol) found the construction, proved Lemma~\ref{lem:heights} and Theorem~\ref{thm:main}, and wrote the script
+gpt-6.2-sol) proposed the construction, proved Lemma~\ref{lem:heights} and Theorem~\ref{thm:main}, and wrote the script
 \texttt{check\_construction.py}. Claude Opus 5.5 (Anthropic) checked the proof line by line. It also checked the
 definitions and the statements cited from \cite{BGMM} against the source, including the bound on the weights. It
 stated Lemma~\ref{lem:transfer} separately, added the remark on mixing and the observation that property~(3) excludes
 the weak form, and wrote the present text and the open problems. A second Claude Opus 5.5 session read the text
 independently. No proof assistant was used.
 The question, the frequently hypercyclic shift $B_w$ and the estimate on $C_{M_0}$ are due to Bayart, Grivaux,
-Matheron and Menet \cite{BGMM}, the notion of hereditary transitivity follows B\`es, Menet, Peris and Puig
-\cite{BMPP}, the mixing criterion is due to Costakis and Sambarino \cite{CS}, and the frequent hypercyclicity of $B_w\oplus B_w$ rests on a theorem of
-Grosse-Erdmann \cite{GE}; the new parts are the heights of Lemma~\ref{lem:heights} and
+Matheron and Menet \cite{BGMM}. The notion of hereditary transitivity follows B\`es, Menet, Peris and Puig
+\cite{BMPP}, and the frequent hypercyclicity of $B_w\oplus B_w$ rests on a theorem of Grosse-Erdmann \cite{GE}. The
+new parts are the heights of Lemma~\ref{lem:heights} and
 Theorem~\ref{thm:main}. The human author directed the project and stands behind every mathematical claim, citation
 and any remaining error, and assumes full and sole scholarly responsibility.
 
