@@ -12,7 +12,7 @@ We construct a weighted backward shift on $c_0$ that is frequently hypercyclic a
 
 ## Files
 
-- `hereditary-transitivity-fhc-shift.tex`, `hereditary-transitivity-fhc-shift.pdf`: the paper.
+- `hereditary-transitivity-fhc-shift.tex`, [`hereditary-transitivity-fhc-shift.pdf`](hereditary-transitivity-fhc-shift.pdf): the paper.
 - `check_construction.py`: exact finite checks of the height lemma (word recursion, gaps between good scales, smoothing, interval counts) and of the identities used in the proof (Python 3, standard library only); output in `CHECK.log`.
 
 The question is from F. Bayart, S. Grivaux, É. Matheron and Q. Menet, *Hereditarily frequently hypercyclic operators and disjoint frequent hypercyclicity*, Ergodic Theory Dynam. Systems 45 (2025), 3021–3072, arXiv:2409.07103 (Question 9.8).
